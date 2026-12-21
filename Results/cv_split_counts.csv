@@ -1,0 +1,6 @@
+label,Train,Validation,Test
+Dry,2000,150,150
+Ice,2000,150,150
+Snow,2000,150,150
+Standing Water,2000,150,150
+Wet,2000,150,150

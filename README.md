@@ -1,10 +1,19 @@
 # RoadSense AI: An Integrated Framework for Road Safety Intelligence and Collision Severity Prediction
+[![Streamlit App](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://roadsense-ai-dashboard.streamlit.app/)
 
 RoadSense AI explores **101,525 recorded road collisions in Great Britain in 2025**. It uses road, weather and time information to estimate collision severity and casualty counts. A Streamlit dashboard brings the analysis together with geographic clustering, road surface classification and text analysis.
 
 The severity models estimate the outcome of a recorded collision. They do not predict the probability of a collision occurring.
 
-[Run locally](#run-locally) · [Visualizations](#visualizations) · [Streamlit dashboard](#streamlit-dashboard) · [Evaluation](#evaluation) · [Training](#training)
+[Live Demo](#live-demo) · [Run locally](#run-locally) · [Visualizations](#visualizations) · [Streamlit dashboard](#streamlit-dashboard) · [Evaluation](#evaluation) · [Training](#training)
+
+## Live Demo
+
+RoadSense AI is deployed on Streamlit Community Cloud, providing an interactive platform for road collision analysis, severity prediction, casualty estimation, geographic clustering, road surface classification and natural language processing.
+
+**Live Application:** [Launch RoadSense AI Dashboard](https://roadsense-ai-dashboard.streamlit.app/)
+
+Explore the dashboard and interact with the trained models directly without installing any dependencies or running the project locally.
 
 ## Project overview
 
@@ -202,11 +211,34 @@ Keep the [modular notebooks](Notebooks/) in their original directory. They use [
 | Neural networks, images and text | [06 Deep learning](Notebooks/06_Deep_Learning.ipynb) · [07 Computer vision](Notebooks/07_Computer_Vision.ipynb) · [08 NLP](Notebooks/08_NLP.ipynb) |
 | Saved results and application integration | [09 Integration](Notebooks/09_Integration.ipynb) |
 
-## Streamlit Community Cloud
+## Deployment
 
-Push the project files with [app.py](app.py), [features.py](features.py) and [requirements.txt](requirements.txt) at the repository root. Include the trained exports and results needed by the dashboard. Keep the full RSCD image collection local.
+RoadSense AI is deployed on Streamlit Community Cloud with GitHub integration.
 
-In [Streamlit Community Cloud](https://share.streamlit.io/), select the repository and branch, set the entry point to `app.py` and check the deployment logs and model availability after launch.
+**Live Application:** [Launch RoadSense AI Dashboard](https://roadsense-ai-dashboard.streamlit.app/)
+
+### Deployment Instructions
+
+1. Push the project files to a GitHub repository.
+2. Ensure `app.py`, `features.py` and `requirements.txt` are available in the repository root.
+3. Include the trained models and evaluation results required by the dashboard.
+4. Keep the full RSCD image dataset local.
+5. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/).
+6. Select the GitHub repository and branch.
+7. Set the main file path to `app.py`.
+8. Select Python 3.12 in Advanced settings.
+9. Click Deploy and verify the deployment logs and model availability.
+
+### Deployment Details
+
+| Parameter | Details |
+| --- | --- |
+| Hosting Platform | Streamlit Community Cloud |
+| Application Framework | Streamlit |
+| Version Control | GitHub |
+| Python Version | 3.12 (Recommended) |
+| Entry Point | `app.py` |
+| Live Application | [RoadSense AI Dashboard](https://roadsense-ai-dashboard.streamlit.app/) |
 
 ## Author
 

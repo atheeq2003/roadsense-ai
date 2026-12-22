@@ -55,6 +55,49 @@ try:
 except FileNotFoundError:
     st.error('Run Sprint 1 to generate Results/eda_recreated.csv.')
     st.stop()
+# Generate varied descriptions using only known input fields
+def describe(r):
+    context = f"Speed limit {r.speed_limit} mph. Weather {r.weather_conditions_label}. Surface {r.road_surface_conditions_label}. Lighting {r.light_conditions_label}. Hour {r.hour}. Day {r.day_of_week_label}. Junction {r.junction_detail_label}."
+    starts = [f"{r.number_of_vehicles} vehicles collided on a {r.urban_or_rural_area_label} {r.road_type_label}.",
+              f"A crash involving {r.number_of_vehicles} vehicles occurred on a {r.road_type_label} in a {r.urban_or_rural_area_label} area.",
+              f"Road accident in a {r.urban_or_rural_area_label} area on a {r.road_type_label}, involving {r.number_of_vehicles} vehicles."]
+    return starts[int(r.name) % len(starts)] + ' ' + context
+
+@st.cache_data(show_spinner="Preparing collision descriptions...")
+def synthetic_data(source, version):
+    if source:
+        return pd.read_csv(source, usecols=['collision_description', 'collision_severity'])
+
+    # Reproduce the notebook's row order and description templates.
+    rows = df.drop_duplicates('collision_index').reset_index(drop=True)
+    return pd.DataFrame({
+        'collision_description': rows.apply(describe, axis=1),
+        'collision_severity': rows['collision_severity_label']
+    })
+
+
+def show_descriptions():
+    st.subheader('Synthetic collision dataset')
+    st.caption('The descriptions come from recorded collision details. Severity is the original label, not a model prediction.')
+    csv = R / 'collision_descriptions.csv'
+    if csv.is_file():
+        records = synthetic_data(str(csv), csv.stat().st_mtime_ns)
+    else:
+        records = synthetic_data('', (str(path), path.stat().st_mtime_ns))
+
+    severity = st.selectbox('Recorded severity', ['All', 'Fatal', 'Serious', 'Slight'])
+    selected = records if severity == 'All' else records[records.collision_severity == severity]
+    st.caption(f'Showing the first {min(25, len(selected))} of {len(selected):,} matching records.')
+    st.dataframe(selected.head(25).rename(columns={
+        'collision_description': 'Synthetic description',
+        'collision_severity': 'Recorded severity'
+    }), hide_index=True, use_container_width=True)
+    if not selected.empty:
+        st.write(selected.iloc[0]['collision_description'])
+    st.download_button('Download full dataset (CSV)', records.to_csv(index=False).encode('utf-8'),
+                       file_name='collision_descriptions.csv', mime='text/csv')
+
+
 page = st.sidebar.radio('Module', ['Home', 'EDA', 'ML severity', 'DL severity', 'Regression', 'Clustering', 'Computer vision', 'NLP', 'Evaluation'])
 classes = ['Fatal', 'Serious', 'Slight']
 try:
@@ -169,6 +212,8 @@ try:
     elif page == 'NLP':
         from nltk.tokenize import wordpunct_tokenize
         from nltk.stem import PorterStemmer
+        show_descriptions()
+        st.subheader('Predict collision severity')
         text = st.text_area('Collision description')
         st.caption('Model trained on synthetic descriptions, not real reports.')
         if st.button('Predict'):
